@@ -35,7 +35,7 @@ The dusk picture enlarged 16 times.
 ![good night](/assets/b_and_w/sky_deband/good-night_full.png)
 ![good night, 4x crop](/assets/b_and_w/sky_deband/good-night_crop4x.png)
 
-<video src="/assets/b_and_w/sky_deband/good_night_motion.mp4" autoplay loop muted playsinline width="100%"></video>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/K_NCZOoSWAk" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 
 # Neutral sky
 ## Dusk
