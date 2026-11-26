@@ -26,6 +26,18 @@ baseurl: "" # the subpath of your site, e.g. /blog
 url: https://zanidrak.com # the base hostname & protocol for your site, e.g. http://example.com
 github_username:  raffclar 
 
+# Site author, shown in the sidebar profile on any page with author_profile: true
+author:
+  name: "raffclar"
+  bio: "Python Developer"
+  avatar: "https://github.com/raffclar.png"
+  location: "London"
+  email: "gavxn@zanidrak.com"
+  links:
+    - label: "GitHub"
+      icon: "fab fa-fw fa-github"
+      url: "https://github.com/raffclar"
+
 # Build settings
 theme: minimal-mistakes-jekyll
 minimal_mistakes_skin: "dark"
@@ -52,16 +64,6 @@ defaults:
       comments: true
       share: true
       related: true
-      author:
-        name: "raffclar"
-        bio: "Python Developer"
-        avatar: "https://github.com/raffclar.png"
-        location: "London"
-        email: "gavxn@zanidrak.com"
-        links:
-          - label: "GitHub"
-            icon: "fab fa-fw fa-github"
-            url: "https://github.com/raffclar"
 
 assets:
   sources:
