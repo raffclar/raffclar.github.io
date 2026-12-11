@@ -11,14 +11,15 @@ categories: terraform infrastructure
 <script src="/assets/vendor/tabulator-6.7.1/tabulator.min.js" defer></script>
 <script src="/assets/terraform/platforms.js" defer></script>
 
-On 9 December 2026 HashiCorp suspended HCP Terraform after "unauthorized access within the HCP Terraform environment"<sup>[1]</sup>. Teams couldn't read their own state, so they couldn't apply or judge the blast radius. One person on Hacker News wrote that they "should never have let it leave buckets we control"<sup>[2]</sup>. A lot of people are now looking at the alternatives, so here's how the main platforms compare.
+As we're all aware, On 9 December 2026 HashiCorp suspended HCP Terraform after "unauthorized access within the HCP Terraform environment"<sup>[1]</sup>.
+The lack of communication from HCP has made me question whether to stick with them so this a table showing HCP Cloud alternatives.
 
-* ✅ yes
-* 🟡 partial, or only on a paid tier
-* ❌ no, or not in the public docs
-* ➖ doesn't apply (the tool runs inside your own CI)
+If you see anything wrong, please email me.
 
-Hover over a row or a column to highlight it. Click rows to keep them highlighted, and click a platform name to keep its column highlighted. You can filter the features and show only the commercial or open-source platforms.
+* ✅ yes!
+* 🟡 partial, or only on a paid tier.
+* ❌ no, or not in the public docs that I can see.
+* ➖ doesn't apply (the tool runs inside your own CI).
 
 <div class="platforms-table" markdown="1">
 
