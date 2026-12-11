@@ -1,0 +1,22 @@
+.platforms-controls { display: flex; flex-wrap: wrap; gap: 0.5em; align-items: center; margin: 1em 0 0.5em; font-size: 0.8em; }
+.platforms-controls button { padding: 0.3em 0.9em; border: 1px solid #555; border-radius: 4px; background: #252a34; color: #eaeaea; cursor: pointer; }
+.platforms-controls button[aria-pressed="true"] { background: #3c78d8; border-color: #3c78d8; }
+.platforms-grid { font-size: 0.75em; margin-bottom: 1em; }
+.platforms-grid .tabulator-cell { white-space: normal; }
+.platforms-grid .tabulator-col-title { white-space: normal; }
+.platforms-grid .tabulator-row:hover .tabulator-cell { background: #33415c; }
+.platforms-grid .tabulator-row.tabulator-selected .tabulator-cell { background: #3c5a8a; }
+.platforms-grid .col-hover { background: #2e3b52 !important; }
+.platforms-grid .tabulator-row:hover .col-hover { background: #46608f !important; }
+.platforms-grid .tabulator-col.col-hover { background: #2e3b52 !important; }
+.platforms-compact .tabulator-col-title { font-size: 0.85em; line-height: 1.2; }
+.platforms-compact .tabulator-col .tabulator-col-content { padding: 4px 2px; }
+.platforms-compact .tabulator-cell { padding: 4px 2px; }
+.platforms-compact .platforms-text { font-size: 0.85em; line-height: 1.2; display: inline-block; }
+.platforms-note { color: #f0c040; font-weight: bold; margin-left: 1px; }
+.platforms-hint { color: #aaa; }
+.platforms-compact .tabulator-col.tabulator-col-vertical .tabulator-col-title { font-size: 0.9em; }
+.platforms-compact .platforms-text { white-space: normal; overflow-wrap: anywhere; }
+.platforms-grid .tabulator-col-title a { color: #8ab4f8; text-decoration: none; }
+.platforms-grid .tabulator-col-title a:hover { text-decoration: underline; }
+.platforms-ref { color: #aaa; font-weight: normal; font-size: 0.85em; }
