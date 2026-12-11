@@ -13,3 +13,20 @@ $right-sidebar-width-wide: 240px;
 
 @import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}"; // skin
 @import "minimal-mistakes"; // main partials
+
+// Half the side margins of the theme at every screen width.
+// The theme centres a 1280px column. Its margins are (100vw - 1280px) / 2 plus 1em padding.
+#main {
+  padding-left: 0.5em;
+  padding-right: 0.5em;
+
+  @include breakpoint($max-width) {
+    max-width: calc(50vw + #{$max-width} / 2);
+  }
+}
+
+.masthead__inner-wrap {
+  @include breakpoint($max-width) {
+    max-width: calc(50vw + #{$max-width} / 2);
+  }
+}
