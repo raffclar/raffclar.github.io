@@ -1,0 +1,11 @@
+.platforms-controls { display: flex; flex-wrap: wrap; gap: 0.5em; align-items: center; margin: 1em 0 0.5em; font-size: 0.8em; }
+.platforms-controls button { padding: 0.3em 0.9em; border: 1px solid #555; border-radius: 4px; background: #252a34; color: #eaeaea; cursor: pointer; }
+.platforms-controls button[aria-pressed="true"] { background: #3c78d8; border-color: #3c78d8; }
+.platforms-grid { font-size: 0.75em; margin-bottom: 1em; }
+.platforms-grid .tabulator-cell { white-space: normal; }
+.platforms-grid .tabulator-col-title { white-space: normal; }
+.platforms-grid .tabulator-row:hover .tabulator-cell { background: #33415c; }
+.platforms-grid .tabulator-row.tabulator-selected .tabulator-cell { background: #3c5a8a; }
+.platforms-grid .col-hover { background: #2e3b52 !important; }
+.platforms-grid .tabulator-row:hover .col-hover { background: #46608f !important; }
+.platforms-grid .tabulator-col.col-hover { background: #2e3b52 !important; }
