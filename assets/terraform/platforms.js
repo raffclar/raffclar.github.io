@@ -78,6 +78,14 @@ document.addEventListener("DOMContentLoaded", () => {
         headerVertical: !detailed, headerWordWrap: detailed,
         minWidth: detailed ? 120 : 52,
         visible: group === "all" || groups[group].includes(names[i]),
+        headerMouseEnter: (e, column) => {
+          showLabel(names[i], column.getElement());
+          markColumn(column.getField(), true);
+        },
+        headerMouseLeave: (e, column) => {
+          label.hidden = true;
+          if (column.getField() !== pinnedColumn) markColumn(column.getField(), false);
+        },
         cellMouseEnter: (e, cell) => markColumn(cell.getField(), true),
         cellMouseLeave: (e, cell) => { if (cell.getField() !== pinnedColumn) markColumn(cell.getField(), false); },
         headerClick: (e, column) => {
@@ -87,6 +95,18 @@ document.addEventListener("DOMContentLoaded", () => {
           if (pinnedColumn) markColumn(pinnedColumn, true);
         },
       });
+
+  const label = document.createElement("div");
+  label.className = "platforms-label";
+  label.hidden = true;
+  document.body.appendChild(label);
+  const showLabel = (text, el) => {
+    const r = el.getBoundingClientRect();
+    label.textContent = text;
+    label.hidden = false;
+    label.style.left = r.left + r.width / 2 + window.scrollX + "px";
+    label.style.top = r.bottom + window.scrollY + 6 + "px";
+  };
 
   const host = document.createElement("div");
   host.className = "platforms-grid";
