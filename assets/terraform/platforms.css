@@ -20,3 +20,4 @@
 .platforms-grid .tabulator-col-title a { color: #8ab4f8; text-decoration: none; }
 .platforms-grid .tabulator-col-title a:hover { text-decoration: underline; }
 .platforms-ref { color: #aaa; font-weight: normal; font-size: 0.85em; }
+.platforms-grid .tabulator-col-title code { margin: 0 0.25em; }

@@ -18,14 +18,14 @@ document.addEventListener("DOMContentLoaded", () => {
     "Nothing, or Pro": "Free + paid", "Nothing, or Terramate Cloud": "Free + paid",
   };
 
+  const plain = (html) => html.replace(/<[^>]+>/g, "").trim();
   const headers = [...source.querySelectorAll("thead th")];
   const fields = headers.map((_, i) => "c" + i);
-  const names = headers.map((th) => th.textContent.replace(/\[\d+\]/g, "").trim());
-  const plain = (html) => html.replace(/<[^>]+>/g, "").trim();
 
   const data = [...source.querySelectorAll("tbody tr")].map((tr, r) => {
     const row = { id: r };
     [...tr.children].forEach((td, i) => { row[fields[i]] = td.innerHTML.trim(); });
+    row.name = plain(row[fields[0]]).replace(/\[\d+\]$/, "").trim();
     return row;
   });
 
@@ -34,6 +34,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!symbol) return { symbol: null, note: plain(html) };
     return { symbol, note: plain(html.slice(symbol.length)) };
   };
+  const textColumn = fields.map((f, i) => i > 0 && data.every((row) => !splitCell(row[f] || "").symbol));
 
   let detailed = false;
   let group = "all";
@@ -51,8 +52,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (detailed) return html;
     const { symbol, note } = splitCell(html);
     if (!symbol) {
-      const text = plain(html);
-      return '<span class="platforms-text">' + (short[text] || text) + (short[text] ? '<sup class="platforms-note">*</sup>' : "") + "</span>";
+      const label = short[note];
+      return '<span class="platforms-text">' + (label || html) + (label ? '<sup class="platforms-note">*</sup>' : "") + "</span>";
     }
     return note ? symbol + '<sup class="platforms-note">*</sup>' : symbol;
   };
@@ -61,32 +62,31 @@ document.addEventListener("DOMContentLoaded", () => {
     if (detailed) return false;
     const { symbol, note } = splitCell(cell.getValue() || "");
     if (!symbol) return short[note] ? note : false;
-    return note ? note : false;
+    return note || false;
   };
 
   const columnsFor = () => headers.map((th, i) => i === 0
     ? {
-        title: "Feature", field: fields[0], frozen: true, formatter: "html", headerSort: false,
-        width: narrow ? 120 : (detailed ? 230 : 180),
-        headerFilter: "input", headerFilterPlaceholder: "Filter features",
+        title: "Platform", field: fields[0], frozen: true, formatter: "html", headerSort: false,
+        width: narrow ? 120 : 170,
+        headerFilter: "input", headerFilterPlaceholder: "Filter platforms",
         headerFilterFunc: (term, value) => plain(value).toLowerCase().includes(term.toLowerCase()),
       }
     : {
-        title: detailed ? th.innerHTML.trim() : th.innerHTML.trim().replace(/<sup>(\[\d+\])<\/sup>/, ' <span class="platforms-ref">$1</span>'),
-        field: fields[i], formatter: cellFormatter, tooltip: cellTooltip,
+        title: th.innerHTML.trim(), field: fields[i], formatter: cellFormatter, tooltip: cellTooltip,
         hozAlign: "center", headerHozAlign: "center", headerSort: false,
         headerVertical: !detailed, headerWordWrap: detailed,
-        minWidth: detailed ? 120 : 52,
-        visible: group === "all" || groups[group].includes(names[i]),
+        minWidth: detailed ? 120 : (textColumn[i] ? 76 : 40),
         cellMouseEnter: (e, cell) => markColumn(cell.getField(), true),
         cellMouseLeave: (e, cell) => { if (cell.getField() !== pinnedColumn) markColumn(cell.getField(), false); },
         headerClick: (e, column) => {
-          if (e.target.closest("a")) return;
           if (pinnedColumn) markColumn(pinnedColumn, false);
           pinnedColumn = pinnedColumn === column.getField() ? null : column.getField();
           if (pinnedColumn) markColumn(pinnedColumn, true);
         },
       });
+
+  const groupFilter = (row) => group === "all" || groups[group].includes(row.name);
 
   const host = document.createElement("div");
   host.className = "platforms-grid";
@@ -98,11 +98,14 @@ document.addEventListener("DOMContentLoaded", () => {
     pinnedColumn = null;
     host.classList.toggle("platforms-compact", !detailed);
     table = new Tabulator(host, {
-      data, columns: columnsFor(), maxHeight: "80vh",
+      data, columns: columnsFor(), maxHeight: "85vh",
       layout: detailed ? "fitDataTable" : "fitColumns",
       selectableRows: true,
     });
-    table.on("tableBuilt", () => { if (selected.length) table.selectRow(selected); });
+    table.on("tableBuilt", () => {
+      table.addFilter(groupFilter);
+      if (selected.length) table.selectRow(selected);
+    });
   };
 
   const bar = document.createElement("div");
@@ -136,12 +139,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     group = btn.dataset.group;
     bar.querySelectorAll("[data-group]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-    names.forEach((name, i) => {
-      if (i === 0) return;
-      const show = group === "all" || groups[group].includes(name);
-      show ? table.showColumn(fields[i]) : table.hideColumn(fields[i]);
-    });
-    table.redraw(true);
+    table.refreshFilter();
   });
 
   build();

@@ -23,27 +23,22 @@ If you see anything wrong, please email me.
 
 <div class="platforms-table" markdown="1">
 
-| | [HCP Terraform](https://www.hashicorp.com/en/products/terraform)<sup>[3]</sup> | [Atlantis](https://www.runatlantis.io/)<sup>[4]</sup> | [ControlMonkey](https://controlmonkey.io/)<sup>[5]</sup> | [Spacelift](https://spacelift.io/)<sup>[6]</sup> | [env zero](https://www.envzero.com/)<sup>[7]</sup> | [Scalr](https://scalr.com/)<sup>[8]</sup> | [Harness IaCM](https://www.harness.io/products/infrastructure-as-code-management)<sup>[9]</sup> | [Firefly](https://www.firefly.ai/)<sup>[10]</sup> | [OTF](https://github.com/leg100/otf)<sup>[11]</sup> | [Terrakube](https://terrakube.io/)<sup>[12]</sup> | [Terrapod](https://github.com/mattrobinsonsre/terrapod)<sup>[13]</sup> | [Digger / OpenTaco](https://opentaco.dev/)<sup>[14]</sup> | [Stategraph](https://stategraph.com/)<sup>[15]</sup> | [Terramate](https://terramate.io/)<sup>[16]</sup> |
-|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| `cloud` block and `terraform login` | ✅ | ❌ | ❌ | ❌ | ✅ | ✅ | ❌ HTTP state backend | ❌ | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ |
-| `hashicorp/tfe` provider | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🟡 | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Self-hosted control plane | 🟡 TFE, by quote | ✅ | 🟡 claimed | 🟡 on request | ❌ | ❌ | 🟡 | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ | 🟡 CLI only |
-| State stays in storage you control | ❌ | ✅ | ✅ | ✅ | 🟡 S3, through support | ✅ | ✅ | 🟡 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| OpenTofu | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Runs plan and apply for you | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🟡 in your CI | 🟡 in your CI | 🟡 in your CI |
-| Plan output on the pull request | 🟡 status check and link | ✅ | 🟡 checks gate the merge | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ commit status | ✅ | ✅ | ✅ | ✅ | 🟡 through CI |
-| Private module registry | ✅ | ❌ | ❌ | 🟡 Starter+ | ✅ | ✅ | ✅ | 🟡 on request | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ |
-| Private provider registry | ✅ | ❌ | ❌ | 🟡 Business+ | ✅ | ✅ | 🟡 beta | ❌ | ❌ | ✅ | ✅ | ❌ | ❌ | ❌ |
-| Policy as code | 🟡 Sentinel, OPA, `tfpolicy` | ✅ Conftest | 🟡 built-in guardrails | 🟡 Rego, Starter+ | ✅ OPA | ✅ OPA | ✅ OPA | ✅ | ❌ | ✅ OPA | ✅ OPA | ✅ OPA | ✅ OPA | 🟡 Cloud only |
-| SSO (SAML or OIDC) | ✅ | ❌ | ✅ SAML | 🟡 SAML on Enterprise | ✅ | ✅ | ✅ | 🟡 Enterprise | ✅ OIDC | ✅ through Dex | ✅ | 🟡 WorkOS | ✅ OIDC | ❌ |
-| SCIM | 🟡 Standard+ | ❌ | ❌ | 🟡 | ✅ | 🟡 Enterprise | ✅ | 🟡 SAML only, users only | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Audit log | 🟡 Standard+ | ❌ | 🟡 claimed | 🟡 Enterprise | ✅ | 🟡 Enterprise | ✅ | 🟡 Enterprise | ❌ | 🟡 mentioned, no docs | ✅ | ❌ | ✅ | ❌ |
-| Drift detection | 🟡 top tier | 🟡 experimental | ✅ | 🟡 Business+ | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ Cloud |
-| Dynamic cloud credentials (OIDC) | ✅ | ❌ | ❌ | ✅ | ✅ | ✅ | 🟡 | ✅ | ✅ | ✅ | 🟡 Kubernetes only | 🟡 from your CI | ✅ | ❌ |
-| Self-hosted agents | ✅ | ❌ runs on the server | ✅ | 🟡 Business+ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ➖ | ➖ |
-| More than one server replica | ✅ | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ |
-| Licence | Proprietary | Apache-2.0 | Proprietary | Proprietary | Proprietary | Proprietary | Proprietary | Proprietary | MPL-2.0 | Apache-2.0 | MPL-2.0 | MIT and proprietary `ee/` | MPL-2.0 and commercial | MPL-2.0 CLI, paid Cloud |
-| What you pay for | Resources under management | Nothing | From $800/month | Workers, from $399/month | Successful runs, from $1,000/month | Runs, $0.99 each | Active workspaces | Cloud assets | Nothing | Nothing | Nothing | Nothing, or the enterprise edition | Nothing, or Pro | Nothing, or Terramate Cloud |
+| | `cloud` block and `terraform login` | `hashicorp/tfe` provider | Self-hosted control plane | State stays in storage you control | OpenTofu | Runs plan and apply for you | Plan output on the pull request | Private module registry | Private provider registry | Policy as code | SSO (SAML or OIDC) | SCIM | Audit log | Drift detection | Dynamic cloud credentials (OIDC) | Self-hosted agents | More than one server replica | Licence | What you pay for |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| [HCP Terraform](https://www.hashicorp.com/en/products/terraform)<sup>[3]</sup> | ✅ | ✅ | 🟡 TFE, by quote | ❌ | ❌ | ✅ | 🟡 status check and link | ✅ | ✅ | 🟡 Sentinel, OPA, `tfpolicy` | ✅ | 🟡 Standard+ | 🟡 Standard+ | 🟡 top tier | ✅ | ✅ | ✅ | Proprietary | Resources under management |
+| [Atlantis](https://www.runatlantis.io/)<sup>[4]</sup> | ❌ | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | ✅ Conftest | ❌ | ❌ | ❌ | 🟡 experimental | ❌ | ❌ runs on the server | ❌ | Apache-2.0 | Nothing |
+| [ControlMonkey](https://controlmonkey.io/)<sup>[5]</sup> | ❌ | ❌ | 🟡 claimed | ✅ | ✅ | ✅ | 🟡 checks gate the merge | ❌ | ❌ | 🟡 built-in guardrails | ✅ SAML | ❌ | 🟡 claimed | ✅ | ❌ | ✅ | ✅ | Proprietary | From $800/month |
+| [Spacelift](https://spacelift.io/)<sup>[6]</sup> | ❌ | ❌ | 🟡 on request | ✅ | ✅ | ✅ | ✅ | 🟡 Starter+ | 🟡 Business+ | 🟡 Rego, Starter+ | 🟡 SAML on Enterprise | 🟡 | 🟡 Enterprise | 🟡 Business+ | ✅ | 🟡 Business+ | ✅ | Proprietary | Workers, from $399/month |
+| [env zero](https://www.envzero.com/)<sup>[7]</sup> | ✅ | ❌ | ❌ | 🟡 S3, through support | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ OPA | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | Proprietary | Successful runs, from $1,000/month |
+| [Scalr](https://scalr.com/)<sup>[8]</sup> | ✅ | ❌ | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ OPA | ✅ | 🟡 Enterprise | 🟡 Enterprise | ✅ | ✅ | ✅ | ✅ | Proprietary | Runs, $0.99 each |
+| [Harness IaCM](https://www.harness.io/products/infrastructure-as-code-management)<sup>[9]</sup> | ❌ HTTP state backend | ❌ | 🟡 | ✅ | ✅ | ✅ | ✅ | ✅ | 🟡 beta | ✅ OPA | ✅ | ✅ | ✅ | ✅ | 🟡 | ✅ | ✅ | Proprietary | Active workspaces |
+| [Firefly](https://www.firefly.ai/)<sup>[10]</sup> | ❌ | ❌ | ❌ | 🟡 | ✅ | ✅ | ✅ | 🟡 on request | ❌ | ✅ | 🟡 Enterprise | 🟡 SAML only, users only | 🟡 Enterprise | ✅ | ✅ | ✅ | ✅ | Proprietary | Cloud assets |
+| [OTF](https://github.com/leg100/otf)<sup>[11]</sup> | ✅ | 🟡 | ✅ | ✅ | ✅ | ✅ | ❌ commit status | ✅ | ❌ | ❌ | ✅ OIDC | ❌ | ❌ | ❌ | ✅ | ✅ | ✅ | MPL-2.0 | Nothing |
+| [Terrakube](https://terrakube.io/)<sup>[12]</sup> | ✅ | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ OPA | ✅ through Dex | ❌ | 🟡 mentioned, no docs | ✅ | ✅ | ✅ | ✅ | Apache-2.0 | Nothing |
+| [Terrapod](https://github.com/mattrobinsonsre/terrapod)<sup>[13]</sup> | ✅ | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ OPA | ✅ | ❌ | ✅ | ✅ | 🟡 Kubernetes only | ✅ | ✅ | MPL-2.0 | Nothing |
+| [Digger / OpenTaco](https://opentaco.dev/)<sup>[14]</sup> | ✅ | ❌ | ✅ | ✅ | ✅ | 🟡 in your CI | ✅ | ❌ | ❌ | ✅ OPA | 🟡 WorkOS | ❌ | ❌ | ✅ | 🟡 from your CI | ➖ | ✅ | MIT and proprietary `ee/` | Nothing, or the enterprise edition |
+| [Stategraph](https://stategraph.com/)<sup>[15]</sup> | ❌ | ❌ | ✅ | ✅ | ✅ | 🟡 in your CI | ✅ | ❌ | ❌ | ✅ OPA | ✅ OIDC | ❌ | ✅ | ✅ | ✅ | ➖ | ✅ | MPL-2.0 and commercial | Nothing, or Pro |
+| [Terramate](https://terramate.io/)<sup>[16]</sup> | ❌ | ❌ | 🟡 CLI only | ✅ | ✅ | 🟡 in your CI | 🟡 through CI | ❌ | ❌ | 🟡 Cloud only | ❌ | ❌ | ❌ | ✅ Cloud | ❌ | ➖ | ➖ | MPL-2.0 CLI, paid Cloud | Nothing, or Terramate Cloud |
 
 </div>
 
