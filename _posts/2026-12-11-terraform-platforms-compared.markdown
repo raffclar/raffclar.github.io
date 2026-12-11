@@ -23,7 +23,7 @@ If you see anything wrong, please email me.
 
 <div class="platforms-table" markdown="1">
 
-| | HCP Terraform<sup>[3]</sup> | Atlantis<sup>[4]</sup> | ControlMonkey<sup>[5]</sup> | Spacelift<sup>[6]</sup> | env zero<sup>[7]</sup> | Scalr<sup>[8]</sup> | Harness IaCM<sup>[9]</sup> | Firefly<sup>[10]</sup> | OTF<sup>[11]</sup> | Terrakube<sup>[12]</sup> | Terrapod<sup>[13]</sup> | Digger / OpenTaco<sup>[14]</sup> | Stategraph<sup>[15]</sup> | Terramate<sup>[16]</sup> |
+| | [HCP Terraform](https://www.hashicorp.com/en/products/terraform)<sup>[3]</sup> | [Atlantis](https://www.runatlantis.io/)<sup>[4]</sup> | [ControlMonkey](https://controlmonkey.io/)<sup>[5]</sup> | [Spacelift](https://spacelift.io/)<sup>[6]</sup> | [env zero](https://www.envzero.com/)<sup>[7]</sup> | [Scalr](https://scalr.com/)<sup>[8]</sup> | [Harness IaCM](https://www.harness.io/products/infrastructure-as-code-management)<sup>[9]</sup> | [Firefly](https://www.firefly.ai/)<sup>[10]</sup> | [OTF](https://github.com/leg100/otf)<sup>[11]</sup> | [Terrakube](https://terrakube.io/)<sup>[12]</sup> | [Terrapod](https://github.com/mattrobinsonsre/terrapod)<sup>[13]</sup> | [Digger / OpenTaco](https://opentaco.dev/)<sup>[14]</sup> | [Stategraph](https://stategraph.com/)<sup>[15]</sup> | [Terramate](https://terramate.io/)<sup>[16]</sup> |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | `cloud` block and `terraform login` | ✅ | ❌ | ❌ | ❌ | ✅ | ✅ | ❌ HTTP state backend | ❌ | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ |
 | `hashicorp/tfe` provider | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🟡 | ❌ | ❌ | ❌ | ❌ | ❌ |
