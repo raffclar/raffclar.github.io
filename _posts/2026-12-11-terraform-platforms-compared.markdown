@@ -1,112 +1,74 @@
 ---
 layout: single
 classes: wide
-title:  "HCP Terraform, Atlantis, ControlMonkey, Spacelift and TACOS compared"
+title:  "Terraform platforms compared, December 2026"
 date:   2026-12-11 14:00:00 +0000
 categories: terraform infrastructure
 ---
 
-I'm building TACOS, a self-hosted replacement for HCP Terraform. You change the hostname in your `cloud` block and nothing else. Terraform, OpenTofu, `terraform login`, go-tfe and the `hashicorp/tfe` provider keep working. This post compares it with the tools people move to today.
+<link rel="stylesheet" href="/assets/vendor/tabulator-6.7.1/tabulator_midnight.min.css">
+<link rel="stylesheet" href="/assets/terraform/platforms.css">
+<script src="/assets/vendor/tabulator-6.7.1/tabulator.min.js" defer></script>
+<script src="/assets/terraform/platforms.js" defer></script>
 
-The timing matters. On 9 December 2026 HashiCorp suspended HCP Terraform after "unauthorized access within the HCP Terraform environment"<sup>[1]</sup>. Teams couldn't read their own state, so they couldn't apply or judge the blast radius. One person on Hacker News wrote that they "should never have let it leave buckets we control"<sup>[2]</sup>.
-
-Key for every table:
+On 9 December 2026 HashiCorp suspended HCP Terraform after "unauthorized access within the HCP Terraform environment"<sup>[1]</sup>. Teams couldn't read their own state, so they couldn't apply or judge the blast radius. One person on Hacker News wrote that they "should never have let it leave buckets we control"<sup>[2]</sup>. A lot of people are now looking at the alternatives, so here's how the main platforms compare.
 
 * ✅ yes
 * 🟡 partial, or only on a paid tier
-* ❌ no
+* ❌ no, or not in the public docs
+* ➖ doesn't apply (the tool runs inside your own CI)
 
-## The main comparison
+Hover over a row or a column to highlight it. Click rows to keep them highlighted, and click a platform name to keep its column highlighted. You can filter the features and show only the commercial or open-source platforms.
 
-| | HCP Terraform | Atlantis | ControlMonkey | Spacelift |
-|---|:-:|:-:|:-:|:-:|
-| Works with the `cloud` block and `terraform login` | ✅ | ❌ | ❌ | ❌ |
-| Works with the `hashicorp/tfe` provider and go-tfe | ✅ | ❌ | ❌ own `cm` provider | ❌ |
-| Self-hosted control plane | 🟡 TFE, by quote | ✅ | 🟡 claimed | 🟡 on request |
-| State stays in storage you control | ❌ | ✅ | ✅ | ✅ |
-| OpenTofu | ❌ | ✅ | ✅ | ✅ |
-| Remote plan and apply | ✅ | ✅ | ✅ | ✅ |
-| Plan output on the pull request | 🟡 status check and link | ✅ | 🟡 checks gate the merge | ✅ |
-| Private module registry | ✅ | ❌ | ❌ | 🟡 Starter+ |
-| Private provider registry | ✅ | ❌ | ❌ | 🟡 Business+ |
-| Policy as code | 🟡 Sentinel, OPA, `tfpolicy` | ✅ Conftest | 🟡 built-in guardrails | 🟡 Rego, Starter+ |
-| SSO (SAML or OIDC) | ✅ | ❌ | ✅ SAML | 🟡 SAML on Enterprise |
-| SCIM | 🟡 Standard+ | ❌ | ❌ | 🟡 |
-| Audit log | 🟡 Standard+ | ❌ | 🟡 claimed | 🟡 Enterprise |
-| Drift detection | 🟡 top tier | 🟡 experimental | ✅ | 🟡 Business+ |
-| Dynamic cloud credentials (OIDC) | ✅ | ❌ | ❌ | ✅ |
-| Self-hosted agents | ✅ | ❌ runs on the server | ✅ | 🟡 Business+ |
-| More than one server replica | ✅ | ❌ | ✅ SaaS on AWS | ✅ |
-| Open source | ❌ | ✅ Apache-2.0 | ❌ | ❌ |
-| What you pay for | Resources under management | Nothing | From $800/month<sup>[3]</sup> | Workers, from $399/month |
+<div class="platforms-table" markdown="1">
 
-A few notes on the table:
+| | HCP Terraform<sup>[3]</sup> | Atlantis<sup>[4]</sup> | ControlMonkey<sup>[5]</sup> | Spacelift<sup>[6]</sup> | env zero<sup>[7]</sup> | Scalr<sup>[8]</sup> | Harness IaCM<sup>[9]</sup> | Firefly<sup>[10]</sup> | OTF<sup>[11]</sup> | Terrakube<sup>[12]</sup> | Terrapod<sup>[13]</sup> | Digger / OpenTaco<sup>[14]</sup> | Stategraph<sup>[15]</sup> | Terramate<sup>[16]</sup> |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| `cloud` block and `terraform login` | ✅ | ❌ | ❌ | ❌ | ✅ | ✅ | ❌ HTTP state backend | ❌ | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ |
+| `hashicorp/tfe` provider | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🟡 | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Self-hosted control plane | 🟡 TFE, by quote | ✅ | 🟡 claimed | 🟡 on request | ❌ | ❌ | 🟡 | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ | 🟡 CLI only |
+| State stays in storage you control | ❌ | ✅ | ✅ | ✅ | 🟡 S3, through support | ✅ | ✅ | 🟡 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| OpenTofu | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Runs plan and apply for you | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🟡 in your CI | 🟡 in your CI | 🟡 in your CI |
+| Plan output on the pull request | 🟡 status check and link | ✅ | 🟡 checks gate the merge | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ commit status | ✅ | ✅ | ✅ | ✅ | 🟡 through CI |
+| Private module registry | ✅ | ❌ | ❌ | 🟡 Starter+ | ✅ | ✅ | ✅ | 🟡 on request | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ |
+| Private provider registry | ✅ | ❌ | ❌ | 🟡 Business+ | ✅ | ✅ | 🟡 beta | ❌ | ❌ | ✅ | ✅ | ❌ | ❌ | ❌ |
+| Policy as code | 🟡 Sentinel, OPA, `tfpolicy` | ✅ Conftest | 🟡 built-in guardrails | 🟡 Rego, Starter+ | ✅ OPA | ✅ OPA | ✅ OPA | ✅ | ❌ | ✅ OPA | ✅ OPA | ✅ OPA | ✅ OPA | 🟡 Cloud only |
+| SSO (SAML or OIDC) | ✅ | ❌ | ✅ SAML | 🟡 SAML on Enterprise | ✅ | ✅ | ✅ | 🟡 Enterprise | ✅ OIDC | ✅ through Dex | ✅ | 🟡 WorkOS | ✅ OIDC | ❌ |
+| SCIM | 🟡 Standard+ | ❌ | ❌ | 🟡 | ✅ | 🟡 Enterprise | ✅ | 🟡 SAML only, users only | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Audit log | 🟡 Standard+ | ❌ | 🟡 claimed | 🟡 Enterprise | ✅ | 🟡 Enterprise | ✅ | 🟡 Enterprise | ❌ | 🟡 mentioned, no docs | ✅ | ❌ | ✅ | ❌ |
+| Drift detection | 🟡 top tier | 🟡 experimental | ✅ | 🟡 Business+ | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ Cloud |
+| Dynamic cloud credentials (OIDC) | ✅ | ❌ | ❌ | ✅ | ✅ | ✅ | 🟡 | ✅ | ✅ | ✅ | 🟡 Kubernetes only | 🟡 from your CI | ✅ | ❌ |
+| Self-hosted agents | ✅ | ❌ runs on the server | ✅ | 🟡 Business+ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ➖ | ➖ |
+| More than one server replica | ✅ | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ |
+| Licence | Proprietary | Apache-2.0 | Proprietary | Proprietary | Proprietary | Proprietary | Proprietary | Proprietary | MPL-2.0 | Apache-2.0 | MPL-2.0 | MIT and proprietary `ee/` | MPL-2.0 and commercial | MPL-2.0 CLI, paid Cloud |
+| What you pay for | Resources under management | Nothing | From $800/month | Workers, from $399/month | Successful runs, from $1,000/month | Runs, $0.99 each | Active workspaces | Cloud assets | Nothing | Nothing | Nothing | Nothing, or the enterprise edition | Nothing, or Pro | Nothing, or Terramate Cloud |
 
-* **ControlMonkey** keeps its docs behind a login. Its ❌ cells mean nothing public documents the feature: not its site, its AWS Marketplace listing, its trust centre or its own Terraform provider<sup>[7]</sup>. Its focus is drift remediation, code generation from existing cloud resources and cloud configuration backups. The $800 figure is from its own comparison page. Its pricing page only says "Contact Sales".
-* **Atlantis** is a pull request bot, not a full platform. It has no state, no registry and no TFE API. It also stores locks and plans on local disk, so its docs recommend one replica<sup>[4]</sup>. SSO for its UI is its most upvoted open feature request after parallel plans, apply on merge and plugin cache fixes<sup>[5]</sup>.
-* **Spacelift** keeps state in your own S3 if you want. That's why several people on Hacker News moved to it after the breach. It has its own object model (stacks, spaces, contexts), so you rewrite your setup instead of changing a hostname.
-* **HCP Terraform** is the reference. Most of its 🟡 cells are features that depend on the Standard or Premium tier<sup>[6]</sup>.
+</div>
 
-## Other commercial platforms
+A few things stand out:
 
-| | env zero | Scalr | Harness IaCM | Firefly |
-|---|:-:|:-:|:-:|:-:|
-| Works with the `cloud` block | ✅ | ✅ | ❌ HTTP state backend only | ❌ |
-| Self-hosted control plane | ❌ | ❌ | 🟡 | ❌ |
-| State in your own bucket | 🟡 S3 only, through support | ✅ | ✅ | 🟡 |
-| OpenTofu | ✅ | ✅ | ✅ | ✅ |
-| Plan output on the pull request | ✅ | ✅ | ✅ | ✅ |
-| Private module registry | ✅ | ✅ | ✅ | 🟡 on request |
-| Private provider registry | ✅ | ✅ | 🟡 beta | ❌ |
-| Policy as code | ✅ OPA | ✅ OPA | ✅ OPA | ✅ |
-| SSO | ✅ | ✅ | ✅ | 🟡 Enterprise |
-| SCIM | ✅ | 🟡 Enterprise | ✅ | 🟡 SAML only, users only |
-| Audit log | ✅ | 🟡 Enterprise | ✅ | 🟡 Enterprise |
-| Drift detection | ✅ | ✅ | ✅ | ✅ |
-| Dynamic cloud credentials | ✅ | ✅ | 🟡 | ✅ |
-| Self-hosted agents | ✅ | ✅ | ✅ | ✅ |
-| What you pay for | Successful runs, from $1,000/month | Runs, $0.99 each | Active workspaces | Cloud assets |
+* **Only HCP Terraform supports the `hashicorp/tfe` provider fully.** OTF says it does, but it doesn't run the provider's tests and has open issues for `tfe_team_access` and `tfe_registry_module`<sup>[11]</sup>. If you manage your organisation with that provider, every other option means a rewrite.
+* **The `cloud` block works with env zero, Scalr, OTF, Terrakube, Terrapod and Digger.** That's the cheapest move for the CLI. The rest of your setup (teams, variable sets, policies) still has to be rebuilt.
+* **Atlantis is a pull request bot, not a platform.** It has no state, no registry and no SSO. It keeps locks and plans on local disk, so its docs recommend one replica<sup>[4]</sup>.
+* **ControlMonkey is mainly a cloud resilience product.** Its focus is drift remediation, code generation from existing resources and configuration backups. Its docs need a login, so its ❌ cells mean nothing public documents the feature<sup>[5]</sup>.
+* **Spacelift keeps state in your own S3 if you want.** Several people on Hacker News moved to it after the breach for that reason<sup>[2]</sup>.
+* **OTF has slowed down.** Its last feature release was v0.6.3 in June 2026<sup>[11]</sup>.
 
-Scalr is the closest to TACOS in spirit. It copies the HCP object model and its remote backend API. It's still SaaS, so the state custody question stays.
-
-## Open-source and self-hosted projects
-
-| | Atlantis | OTF | Terrakube | Terrapod | Digger / OpenTaco | Stategraph | Terramate |
-|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| Model | PR bot | TFE clone | TFE-like platform | TFE-like platform | Runs in your CI | Runs in your CI | CLI in your CI |
-| `cloud` block and `terraform login` | ❌ | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ |
-| `hashicorp/tfe` provider | ❌ | 🟡 | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Stores state | ❌ | ✅ | ✅ | ✅ | 🟡 | ❌ | ❌ |
-| Plan output on the pull request | ✅ | ❌ | ✅ | ✅ | ✅ | ✅ | 🟡 through CI |
-| Policy as code | ✅ Conftest | ❌ | ✅ OPA | ✅ OPA | ✅ OPA | ✅ OPA | 🟡 Cloud only |
-| More than one server replica | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ |
-| Licence | Apache-2.0 | MPL-2.0 | Apache-2.0 | MPL-2.0 | MIT + proprietary | MPL-2.0 + commercial | MPL-2.0 |
-| Language | Go | Go | Java | Python | Go | OCaml | Go |
-
-➖ means it doesn't apply. Terramate has no server.
-
-OTF has the best TFE API fidelity of the open-source projects, but its last feature release was in June 2026. Terrakube is the most active full platform, but it only supports the part of the TFE API that the CLI uses. Nobody checks themselves against the go-tfe and `hashicorp/tfe` provider test suites, and that's what TACOS does.
-
-## What TACOS does differently
-
-* **Drop-in.** The go-tfe `v1.112.0` test suite and the `hashicorp/tfe` provider acceptance tests run against TACOS in CI. Every test has a recorded pass, fail or skip with a reason, so a regression fails the build.
-* **Same auth.** API tokens have the HCP format and `terraform login` works. Teams, organisation tokens and the permission model match HCP.
-* **Your state, your keys.** State lives in your own Postgres and disk, encrypted with AES-256-GCM. S3, GCS and Azure storage, cloud key managers and a full export with the server stopped are built and in review.
-* **Outbound agents.** Agents long-poll the server, so no inbound port is opened into your network. Secrets are sealed to the agent with HPKE (hybrid public key encryption).
-* **Terraform and OpenTofu.** Real end-to-end tests run on Terraform 1.17 and 1.10 and on OpenTofu 1.13 and 1.10. TACOS never bundles an engine. It downloads one and checks the signature.
-
-## Where it stands
-
-State, workspaces, projects, teams, tokens, variables, the private registry, agents and the core UI work on the main branch today. Remote runs, SSO and SCIM, dynamic credentials, the audit log, policy, VCS-driven runs and drift detection are in development. There's no release yet.
-
-The breach changed what people ask for. Being able to read your own state when the vendor is down is now a requirement, not a nice-to-have.
-
-1. **HCSEC-2026-64**, HashiCorp's security bulletin: <https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844>
-2. **Hacker News thread** on the suspension: <https://news.ycombinator.com/item?id=50825254>
-3. **ControlMonkey's own comparison page** (vendor marketing): <https://controlmonkey.io/resource/spacelift-vs-terraform-cloud/>. Pricing page: <https://controlmonkey.io/pricing/>
-4. **Atlantis deployment docs**: <https://www.runatlantis.io/docs/deployment.html>
-5. **Atlantis issues by votes**: [#260](https://github.com/runatlantis/atlantis/issues/260), [#2172](https://github.com/runatlantis/atlantis/issues/2172), [#2242](https://github.com/runatlantis/atlantis/issues/2242), [#4452](https://github.com/runatlantis/atlantis/issues/4452)
-6. **Pricing and tiers**: <https://developer.hashicorp.com/terraform/cloud-docs/overview>, <https://spacelift.io/pricing>, <https://www.envzero.com/pricing>, <https://scalr.com/pricing>
-7. **ControlMonkey public sources**: <https://controlmonkey.io/integrations/>, <https://trust.controlmonkey.io/>, <https://aws.amazon.com/marketplace/pp/prodview-3cuadcjyrgj4q>, <https://github.com/control-monkey/terraform-provider-cm>
-8. **Other vendor docs**: env zero [remote backend](https://docs.envzero.com/guides/admin-guide/remote-backend/login.md), [own S3 state](https://docs.envzero.com/guides/admin-guide/remote-backend/self-hosted-remote-state.md) and [provider registry](https://docs.envzero.com/guides/admin-guide/private-registry/providers.md). Harness [remote backends](https://developer.harness.io/infrastructure-as-code-management/use-iacm/remote-backends/use-backends.md). Firefly [module registry](https://docs.firefly.ai/detailed-guides/module-registry.md) and [SCIM](https://docs.firefly.ai/detailed-guides/sso-configuration/scim-provisioning.md). Terrapod [TFE surface](https://github.com/mattrobinsonsre/terrapod/blob/main/docs/tfe-cli-surface.md)
+1. **HashiCorp security bulletin HCSEC-2026-64**, updated 9 December 2026. The source of the suspension and the quote. <https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844>
+2. **Hacker News thread on the suspension**, about 495 points. The source of the "buckets we control" quote and the moves to Spacelift. <https://news.ycombinator.com/item?id=50825254>
+3. **HCP Terraform docs and changelog**, for tiers, the policy languages and SCIM. <https://developer.hashicorp.com/terraform/cloud-docs/overview>, <https://developer.hashicorp.com/terraform/cloud-docs/changelog>, <https://developer.hashicorp.com/terraform/policy/compare>
+4. **Atlantis docs and issues**. Deployment and replicas: <https://www.runatlantis.io/docs/deployment.html>. Locking: <https://www.runatlantis.io/docs/locking.html>. Policy: <https://www.runatlantis.io/docs/policy-checking.html>. SSO request [#4452](https://github.com/runatlantis/atlantis/issues/4452), HA request [#1571](https://github.com/runatlantis/atlantis/issues/1571). Drift detection behind an experiment flag in v0.50.0: <https://github.com/runatlantis/atlantis/releases>
+5. **ControlMonkey public pages**, because the product docs need a login. Integrations and SSO: <https://controlmonkey.io/integrations/>. Pricing and the self-hosted agent: <https://controlmonkey.io/pricing/>. Trust centre: <https://trust.controlmonkey.io/>. AWS Marketplace listing: <https://aws.amazon.com/marketplace/pp/prodview-3cuadcjyrgj4q>. Its own Terraform provider, `cm`: <https://github.com/control-monkey/terraform-provider-cm>. The $800/month figure and the self-hosted claim are from its own comparison page, which is vendor marketing: <https://controlmonkey.io/resource/spacelift-vs-terraform-cloud/>
+6. **Spacelift pricing and docs**, for tiers, state, self-hosting and policy. <https://spacelift.io/pricing>, <https://docs.spacelift.io/concepts/policy>, <https://docs.spacelift.io/self-hosted/latest/installing-spacelift/reference-architecture>
+7. **env zero docs**. Remote backend and `terraform login`: <https://docs.envzero.com/guides/admin-guide/remote-backend/login.md>. State in your own S3: <https://docs.envzero.com/guides/admin-guide/remote-backend/self-hosted-remote-state.md>. Provider registry: <https://docs.envzero.com/guides/admin-guide/private-registry/providers.md>. SCIM and audit endpoints: <https://docs.envzero.com/_llms/api-reference.txt>. Pricing: <https://www.envzero.com/pricing>
+8. **Scalr docs and pricing**. Remote backend: <https://docs.scalr.io/docs/remote-backends.md>. Its own provider: <https://docs.scalr.io/docs/provider_overview.md>. Audit logs: <https://docs.scalr.io/docs/audit-logs.md>. SCIM: <https://docs.scalr.io/docs/okta-scim.md>. Pricing: <https://scalr.com/pricing>
+9. **Harness IaCM docs**. Remote backends and state: <https://developer.harness.io/infrastructure-as-code-management/use-iacm/remote-backends/use-backends.md>. CLI integration through an HTTP backend: <https://developer.harness.io/infrastructure-as-code-management/platform/workspaces/cli-integration.md>
+10. **Firefly docs**. Module registry on request: <https://docs.firefly.ai/detailed-guides/module-registry.md>. SCIM: <https://docs.firefly.ai/detailed-guides/sso-configuration/scim-provisioning.md>. Docs index: <https://docs.firefly.ai/llms.txt>
+11. **OTF repo and docs**. <https://github.com/leg100/otf>, <https://docs.otf.ninja/>. Provider issues [#953](https://github.com/leg100/otf/issues/953) and [#991](https://github.com/leg100/otf/issues/991). Releases: <https://github.com/leg100/otf/releases>
+12. **Terrakube repo and docs**. <https://github.com/terrakube-io/terrakube>, <https://docs.terrakube.io/>. Drift detection: <https://docs.terrakube.io/govern/drift-detection.md>
+13. **Terrapod repo and docs**. <https://github.com/mattrobinsonsre/terrapod>. The `hashicorp/tfe` provider is out of scope: <https://github.com/mattrobinsonsre/terrapod/blob/main/docs/tfe-cli-surface.md>. Authentication: <https://github.com/mattrobinsonsre/terrapod/blob/main/docs/authentication.md>
+14. **Digger / OpenTaco repo and docs**. Digger became OpenTaco on 7 November 2025. <https://github.com/diggerhq/digger>, <https://docs.opentaco.dev/>. Drift: <https://docs.opentaco.dev/ce/drift/overview.md>. Docs index, including the WorkOS SSO page: <https://docs.opentaco.dev/llms.txt>
+15. **Stategraph (formerly Terrateam) repo and docs**. <https://github.com/stategraph/stategraph>. Editions, audit trail and drift: <https://stategraph.com/docs/get-started/editions>. Sign-in: <https://stategraph.com/docs/admin/access-control>
+16. **Terramate docs**. <https://terramate.io/docs>. User management: <https://terramate.io/docs/cloud/organization/user-management>. Settings: <https://terramate.io/docs/cloud/organization/settings>
 {: style="font-size: 0.85em"}
