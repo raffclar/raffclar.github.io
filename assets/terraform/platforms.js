@@ -118,7 +118,7 @@ document.addEventListener("DOMContentLoaded", () => {
     pinnedColumn = null;
     host.classList.toggle("platforms-compact", !detailed);
     table = new Tabulator(host, {
-      data, columns: columnsFor(), maxHeight: "80vh",
+      data, columns: columnsFor(),
       layout: detailed ? "fitDataTable" : "fitColumns",
       selectableRows: true,
     });
